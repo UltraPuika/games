@@ -83,7 +83,7 @@ The game is also published with GitHub Pages at <https://ultrapuika.github.io/ga
 3. Add the players on your phone.
 4. Players scan the QR code on the TV (`…/#/play?room=…`) and pick their name.
 
-Phones reach the TV tab over WebRTC, using the free [PeerJS](https://peerjs.com/) service to find each other, so every device needs internet. It offers no uptime guarantee and some networks block such connections; keep the local server (above) as the fallback. The game is saved in that browser's storage.
+Phones talk to the TV tab through a free public MQTT relay ([HiveMQ](https://www.hivemq.com/), with [EMQX](https://www.emqx.com/) as a slower fallback), so players can be on any network, including mobile data; every device needs internet. Messages are encrypted between each phone and the TV. The relays offer no uptime guarantee; keep the local server (above) as the fallback. The game is saved in that browser's storage.
 
 The website publishes the question pack with all answers, so this suits friends who will not go looking. `npm.cmd run build:pages` builds it into `dist-pages/`, `npm.cmd run preview:pages` serves it, and every push to `main` deploys it.
 

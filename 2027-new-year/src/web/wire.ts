@@ -26,7 +26,6 @@ export type ToPhone =
   | { t: 'closed'; id: number }
   | { t: 'pong' }
 
-export const PEER_PREFIX = 'jaungada-67-'
 export const ROOM_LENGTH = 6
 const JOINED_KEY = 'jb67.joined'
 

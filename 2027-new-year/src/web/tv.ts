@@ -1,13 +1,13 @@
 /**
  * On the static website the TV's tab is the game server: it keeps the show in
- * localStorage and answers phones over WebRTC, using PeerJS to find each other.
+ * localStorage and answers phones through the relay in `relay.ts`.
  * Closing the tab stops the game until it is opened again.
  */
-import { Peer, type DataConnection } from 'peerjs'
 import { createGame, type Client } from '../game/game.ts'
 import type { Pack } from '../domain/types.ts'
+import { listen, type Connection } from './relay.ts'
 import { render } from './render.ts'
-import { PEER_PREFIX, ROOM_LENGTH, toResponse, type ToPhone, type ToTv, type Transport } from './wire.ts'
+import { ROOM_LENGTH, toResponse, type ToPhone, type ToTv, type Transport } from './wire.ts'
 
 const ROOM_KEY = 'jb67.room'
 const STATE_KEY = 'jb67.state'
@@ -37,31 +37,20 @@ let problem = ''
 /** Why the game has not started or phones cannot connect; empty while all is well. */
 export const tvProblem = () => problem
 
-/** Claims the room's address first, so that a second TV tab cannot run the same game. */
-const openRoom = (): Promise<Peer> =>
+/** Waits for other TV tabs in this browser, so that two never run the same saved game. */
+const claimGame = (): Promise<void> =>
   new Promise((done) => {
-    const peer = new Peer(PEER_PREFIX + room)
-    let opened = false
-    peer.on('open', () => {
-      opened = true
+    void navigator.locks.request('jb67-tv', { ifAvailable: true }, (lock) => {
+      if (!lock) {
+        problem = 'Spēle jau ir atvērta citā cilnē. Aizver to.'
+        setTimeout(() => done(claimGame()), 3000)
+        return
+      }
       problem = ''
-      done(peer)
+      done()
+      // Held until the tab closes.
+      return new Promise<void>(() => {})
     })
-    peer.on('error', (error) => {
-      if (opened) return console.warn(error.type, error.message)
-      problem =
-        error.type === 'unavailable-id'
-          ? 'Spēle jau ir atvērta citā cilnē vai vēl aizveras. Mēģinu vēlreiz…'
-          : 'Nevar sasniegt savienojuma serveri. Pārbaudi internetu; mēģinu vēlreiz…'
-      peer.destroy()
-      setTimeout(() => done(openRoom()), 3000)
-    })
-    peer.on('disconnected', () => {
-      if (!opened) return
-      problem = 'Pazudis savienojums ar internetu; jauni tālruņi nevar pievienoties.'
-      setTimeout(() => !peer.destroyed && peer.reconnect(), 3000)
-    })
-    window.addEventListener('pagehide', () => peer.destroy())
   })
 
 const parseBody = async (body: string | undefined, limit = 200_000) => {
@@ -70,7 +59,7 @@ const parseBody = async (body: string | undefined, limit = 200_000) => {
 }
 
 const start = async () => {
-  const peer = await openRoom()
+  await claimGame()
   const response = await fetch('content/pack.json', { cache: 'no-cache' })
   const defaultPack = (await response.json()) as Pack
 
@@ -116,24 +105,20 @@ const start = async () => {
     return { status: reply.status, body: reply.body === undefined ? '' : JSON.stringify(reply.body) }
   }
 
-  const serve = (connection: DataConnection) => {
+  const serve = (connection: Connection) => {
     const streams = new Map<number, () => void>()
     let seen = Date.now()
-    const reply = (message: ToPhone) => {
-      if (connection.open) void connection.send(message)
-    }
-    const drop = () => {
+    const reply = (message: ToPhone) => connection.send(message)
+    const release = () => {
       clearInterval(watchdog)
       streams.forEach((disconnect) => disconnect())
       streams.clear()
-      connection.close()
     }
     // A sleeping or vanished phone does not always close its connection.
-    const watchdog = setInterval(() => Date.now() - seen > SILENT_MS && drop(), 5000)
+    const watchdog = setInterval(() => Date.now() - seen > SILENT_MS && connection.close(), 5000)
 
-    connection.on('close', drop)
-    connection.on('error', drop)
-    connection.on('data', (data) => {
+    connection.onClose = release
+    connection.onData = (data) => {
       seen = Date.now()
       const message = data as ToTv
       if (message.t === 'ping') return reply({ t: 'pong' })
@@ -151,12 +136,15 @@ const start = async () => {
         return void streams.set(id, game.connect(url.pathname, token, channel))
       }
       const { id, method, path, token, body } = message
-      void handle(method, path, token, body, { trusted: false, internet: true, address: connection.peer })
+      void handle(method, path, token, body, { trusted: false, internet: true, address: connection.id })
         .catch(() => ({ status: 400, body: JSON.stringify({ error: 'Nederīgs pieprasījums.' }) }))
         .then((result) => reply({ t: 'res', id, ...result }))
-    })
+    }
   }
-  peer.on('connection', serve)
+  // Not awaited: the TV can show the game while the relays are still connecting.
+  void listen(room, serve, (online) => {
+    problem = online ? '' : 'Nevar sasniegt releja serveri. Pārbaudi internetu; mēģinu vēlreiz…'
+  })
 
   return { game, handle }
 }
