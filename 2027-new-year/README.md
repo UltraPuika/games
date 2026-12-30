@@ -66,6 +66,8 @@ The large button at the bottom of your phone always does the next step:
 - **Jautājumi** tab: every question with its answer, accepted alternatives, source, the full Top 100 lists and all picture stages.
 - **Iestatījumi** tab: sound, timers, game order, players, restart or skip a game, question packs.
 
+**⏹ Beigt** at the top of the panel stops the show at any point: the TV returns to the lobby, the players stay and all points are cleared.
+
 Spelling variants, missing diacritics and listed aliases are accepted automatically. Near misses and ambiguous names appear as suggestions for you to confirm, and you can override any judgement. A locked answer can be changed only after **Atbloķēt**.
 
 The host panel also works in a browser on the computer (`/#/host`, no PIN) with keyboard shortcuts: Space next step, P pause, +/− time, L leaderboard, U undo, R restart question, S skip, M mute.

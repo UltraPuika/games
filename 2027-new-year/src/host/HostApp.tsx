@@ -88,7 +88,7 @@ const TABS = [
 type Tab = (typeof TABS)[number][0]
 
 const Header = ({ tab, onTab, online }: { tab: Tab; onTab: (tab: Tab) => void; online: boolean }) => {
-  const { session, failed } = useHost()
+  const { session, failed, dispatch } = useHost()
   const { step, gameIndex } = session
   const game = step === 'lobby' ? null : gamesOf(session)[gameIndex]
   return (
@@ -99,6 +99,18 @@ const Header = ({ tab, onTab, online }: { tab: Tab; onTab: (tab: Tab) => void; o
             {game ? GAMES[game].name : 'Vadītāja panelis'}
           </b>
           <Clocks />
+          {step !== 'lobby' && (
+            <button
+              className="btn-danger !px-2 !py-1 !text-xs whitespace-nowrap"
+              onClick={() => {
+                if (!confirm('Beigt šovu un dzēst visus punktus? Spēlētāji paliks.')) return
+                void dispatch({ type: 'resetShow' })
+                onTab('game')
+              }}
+            >
+              ⏹ Beigt
+            </button>
+          )}
           <span className={`text-xs ${online && !failed ? 'text-emerald-300' : 'text-rose-300'}`}>
             {online && !failed ? '●' : '● nav savienojuma'}
           </span>
@@ -201,21 +213,16 @@ const SettingsTab = () => {
           onPointerUp={(e) => void dispatch({ type: 'setSettings', settings: { volume: Number(e.currentTarget.value) } })}
         />
       </section>
-      {step !== 'lobby' && (
+      {step !== 'lobby' && step !== 'winner' && (
         <section className="card flex flex-wrap gap-2">
-          {step !== 'winner' && (
-            <button className="btn-danger" onClick={() => confirm('Sākt šo spēli no jauna? Tās punkti tiks atsaukti.') && void dispatch({ type: 'restartGame' })}>
-              ↺ Spēli no jauna
-            </button>
-          )}
+          <button className="btn-danger" onClick={() => confirm('Sākt šo spēli no jauna? Tās punkti tiks atsaukti.') && void dispatch({ type: 'restartGame' })}>
+            ↺ Spēli no jauna
+          </button>
           {(step === 'intro' || step === 'round') && (
             <button className="btn-danger" onClick={() => confirm('Izlaist visu šo spēli?') && void dispatch({ type: 'skipGame' })}>
               ⏭ Izlaist spēli
             </button>
           )}
-          <button className="btn-danger" onClick={() => confirm('Beigt šovu un dzēst visus punktus? Spēlētāji paliks.') && void dispatch({ type: 'resetShow' })}>
-            Jauns šovs
-          </button>
         </section>
       )}
       <GameOrder />
