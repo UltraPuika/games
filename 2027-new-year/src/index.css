@@ -1,0 +1,79 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-show: 'Bahnschrift', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  --color-night: #070a1c;
+  --color-panel: #111739;
+  --color-electric: #38bdf8;
+  --color-royal: #8b5cf6;
+  --color-gold: #fbbf24;
+
+  --animate-pop: pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-rise: rise 0.5s ease-out both;
+  --animate-flip: flip 0.6s ease-out both;
+  --animate-glow: glow 1.8s ease-in-out infinite;
+  --animate-urgent: urgent 1s ease-in-out infinite;
+  --animate-float-up: float-up 2.2s ease-out both;
+  --animate-fall: fall linear infinite;
+
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.6); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes flip {
+    from { opacity: 0; transform: rotateX(90deg); }
+    to { opacity: 1; transform: rotateX(0); }
+  }
+  @keyframes glow {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.35); }
+  }
+  @keyframes urgent {
+    0%, 100% { transform: scale(1); }
+    20% { transform: scale(1.14); }
+  }
+  @keyframes float-up {
+    0% { opacity: 0; transform: translateY(20px); }
+    15% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-50px); }
+  }
+  @keyframes fall {
+    from { transform: translateY(-10vh) rotate(0); }
+    to { transform: translateY(1200px) rotate(720deg); }
+  }
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  background: var(--color-night);
+  color: #eef2ff;
+  font-family: var(--font-show);
+}
+
+@utility btn {
+  @apply cursor-pointer rounded-lg border border-white/15 bg-white/8 px-3 py-1.5 text-sm font-semibold transition hover:bg-white/15 disabled:cursor-default disabled:opacity-35;
+}
+@utility btn-primary {
+  @apply cursor-pointer rounded-xl bg-gradient-to-r from-royal to-electric px-5 py-3 text-lg font-bold text-white shadow-lg shadow-royal/30 transition hover:brightness-110 disabled:cursor-default disabled:opacity-35;
+}
+@utility btn-danger {
+  @apply btn border-rose-400/40 text-rose-200;
+}
+@utility field {
+  @apply min-w-0 rounded-lg border border-white/20 bg-black/30 px-3 py-1.5 text-white outline-none focus:border-electric;
+}
+@utility card {
+  @apply rounded-2xl border border-white/10 bg-panel/80 p-4;
+}
+
+select.field option {
+  background: var(--color-panel);
+}

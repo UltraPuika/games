@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-pages/
+scripts/.cache/
+data/
+data-practice/
+tools/
+*.log
