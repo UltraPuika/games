@@ -616,7 +616,7 @@
    "id": "p-songs",
    "prompt": "Nosauc vienu no 100 visvairāk klausītajām dziesmām Spotify.",
    "metric": "Klausīšanās reižu skaits Spotify",
-   "datasetDate": "Skatīts 2026-12-30",
+   "datasetDate": "Skatīts 2026-12-31",
    "sourceName": "Wikipedia (Spotify dati)",
    "sourceUrl": "https://en.wikipedia.org/w/index.php?title=List_of_Spotify_streaming_records&oldid=1393862962",
    "entries": [
@@ -2366,7 +2366,7 @@
    "id": "p-companies",
    "prompt": "Nosauc vienu no 100 vērtīgākajiem uzņēmumiem pasaulē (pēc akciju tirgus vērtības).",
    "metric": "Tirgus kapitalizācija (USD)",
-   "datasetDate": "Skatīts 2026-12-30",
+   "datasetDate": "Skatīts 2026-12-31",
    "sourceName": "CompaniesMarketCap",
    "sourceUrl": "https://companiesmarketcap.com/",
    "entries": [
@@ -3894,7 +3894,7 @@
    "id": "p-imdb",
    "prompt": "Nosauc vienu no 100 filmām ar visvairāk balsīm IMDb.",
    "metric": "Lietotāju balsu skaits IMDb",
-   "datasetDate": "Skatīts 2026-12-30",
+   "datasetDate": "Skatīts 2026-12-31",
    "sourceName": "IMDb datu kopas",
    "sourceUrl": "https://datasets.imdbws.com/",
    "entries": [
@@ -4835,512 +4835,1162 @@
    ]
   },
   {
-   "id": "p-passwords",
-   "prompt": "Nosauc vienu no 100 izplatītākajām parolēm pasaulē.",
-   "metric": "Cik bieži parole atrodama datu noplūdēs (Have I Been Pwned)",
-   "datasetDate": "NCSC 2019. gada saraksts",
-   "sourceName": "NCSC (Lielbritānijas kiberdrošības centrs)",
-   "sourceUrl": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Passwords/Common-Credentials/100k-most-used-passwords-NCSC.txt",
+   "id": "p-fifa",
+   "prompt": "Nosauc vienu no 100 labākajām vīriešu futbola izlasēm pēc FIFA reitinga.",
+   "metric": "Vieta FIFA reitingā (punkti)",
+   "datasetDate": "FIFA reitings, 25 November 2026",
+   "sourceName": "FIFA / Coca-Cola pasaules reitings",
+   "sourceUrl": "https://inside.fifa.com/fifa-rankings/world-ranking/men",
    "entries": [
     {
      "rank": 1,
-     "name": "123456",
-     "aliases": []
+     "name": "Spānija",
+     "aliases": [
+      "Spain",
+      "Kingdom of Spain"
+     ],
+     "value": "2004,48 punkti"
     },
     {
      "rank": 2,
-     "name": "123456789",
-     "aliases": []
+     "name": "Argentīna",
+     "aliases": [
+      "Argentina",
+      "Argentine Republic",
+      "Republic of Argentina",
+      "Republica Argentina"
+     ],
+     "value": "1966,13 punkti"
     },
     {
      "rank": 3,
-     "name": "qwerty",
-     "aliases": []
+     "name": "Francija",
+     "aliases": [
+      "France",
+      "Francijas Republika",
+      "French Republic"
+     ],
+     "value": "1950,82 punkti"
     },
     {
      "rank": 4,
-     "name": "password",
-     "aliases": []
+     "name": "Anglija",
+     "aliases": [
+      "England",
+      "England, United Kingdom",
+      "England, UK"
+     ],
+     "value": "1938,9 punkti"
     },
     {
      "rank": 5,
-     "name": "111111",
-     "aliases": []
+     "name": "Portugāle",
+     "aliases": [
+      "Portugal",
+      "Portuguese Republic"
+     ],
+     "value": "1801,28 punkti"
     },
     {
      "rank": 6,
-     "name": "12345678",
-     "aliases": []
+     "name": "Brazīlija",
+     "aliases": [
+      "Brazil",
+      "Federative Republic of Brazil",
+      "Brasil"
+     ],
+     "value": "1800,91 punkti"
     },
     {
      "rank": 7,
-     "name": "abc123",
-     "aliases": []
+     "name": "Maroka",
+     "aliases": [
+      "Morocco",
+      "Kingdom of Morocco",
+      "Marocco",
+      "al-Maġrib",
+      "Lmaġrib",
+      "Maroc"
+     ],
+     "value": "1791,35 punkti"
     },
     {
      "rank": 8,
-     "name": "1234567",
-     "aliases": []
+     "name": "Beļģija",
+     "aliases": [
+      "Belgium",
+      "Kingdom of Belgium"
+     ],
+     "value": "1790,37 punkti"
     },
     {
      "rank": 9,
-     "name": "password1",
-     "aliases": []
+     "name": "Nīderlande",
+     "aliases": [
+      "Holande",
+      "Netherlands",
+      "the Netherlands",
+      "Nederlanden",
+      "de Nederlanden"
+     ],
+     "value": "1774,06 punkti"
     },
     {
      "rank": 10,
-     "name": "12345",
-     "aliases": []
+     "name": "Kolumbija",
+     "aliases": [
+      "Colombia",
+      "Republic of Colombia",
+      "The Republic of Colombia",
+      "Colombiá"
+     ],
+     "value": "1735,9 punkti"
     },
     {
      "rank": 11,
-     "name": "1234567890",
-     "aliases": []
+     "name": "Vācija",
+     "aliases": [
+      "Germany",
+      "Federal Republic of Germany"
+     ],
+     "value": "1730,22 punkti"
     },
     {
      "rank": 12,
-     "name": "123123",
-     "aliases": []
+     "name": "Šveice",
+     "aliases": [
+      "Switzerland",
+      "Swiss Confederation",
+      "Swiss",
+      "Confoederatio Helvetica"
+     ],
+     "value": "1726,15 punkti"
     },
     {
      "rank": 13,
-     "name": "000000",
-     "aliases": []
+     "name": "Meksika",
+     "aliases": [
+      "Mexico",
+      "Mexican United States",
+      "Mexican Republic",
+      "US of M",
+      "United States of Mexico",
+      "United Mexican States"
+     ],
+     "value": "1723,64 punkti"
     },
     {
      "rank": 14,
-     "name": "iloveyou",
-     "aliases": []
+     "name": "Itālija",
+     "aliases": [
+      "Italy",
+      "Italian Republic",
+      "Republic of Italy"
+     ],
+     "value": "1717,2 punkti"
     },
     {
      "rank": 15,
-     "name": "1234",
-     "aliases": []
+     "name": "Horvātija",
+     "aliases": [
+      "Croatia",
+      "Republic of Croatia"
+     ],
+     "value": "1714,22 punkti"
     },
     {
      "rank": 16,
-     "name": "1q2w3e4r5t",
-     "aliases": []
+     "name": "ASV",
+     "aliases": [
+      "Amerika",
+      "Savienotās Valstis",
+      "Amerikas Savienotās Valstis",
+      "United States",
+      "the States",
+      "the United States of America",
+      "US of America",
+      "the US",
+      "the U.S.",
+      "the US of A",
+      "U.S. of America",
+      "the US of America",
+      "the USA",
+      "the U.S.A.",
+      "the U.S. of A",
+      "US of A",
+      "the U.S. of America",
+      "the United States",
+      "Merica",
+      "Murica",
+      "U. S.",
+      "U. S. A.",
+      "United States of America",
+      "'Murica",
+      "USA"
+     ],
+     "value": "1713,56 punkti"
     },
     {
      "rank": 17,
-     "name": "qwertyuiop",
-     "aliases": []
+     "name": "Japāna",
+     "aliases": [
+      "Japan",
+      "State of Japan",
+      "Land of the Rising Sun",
+      "Nippon-koku",
+      "Nihon-koku",
+      "Iapan",
+      "Iapon",
+      "Land of Rising Sun"
+     ],
+     "value": "1684,61 punkti"
     },
     {
      "rank": 18,
-     "name": "123",
-     "aliases": []
+     "name": "Senegāla",
+     "aliases": [
+      "Senegal",
+      "Republic of Senegal"
+     ],
+     "value": "1680,44 punkti"
     },
     {
      "rank": 19,
-     "name": "monkey",
-     "aliases": []
+     "name": "Norvēģija",
+     "aliases": [
+      "Norway",
+      "Kingdom of Norway"
+     ],
+     "value": "1650,89 punkti"
     },
     {
      "rank": 20,
-     "name": "dragon",
-     "aliases": []
+     "name": "Urugvaja",
+     "aliases": [
+      "Uruguay",
+      "Oriental Republic of Uruguay",
+      "Eastern Republic of Uruguay"
+     ],
+     "value": "1644,48 punkti"
     },
     {
      "rank": 21,
-     "name": "123456a",
-     "aliases": []
+     "name": "Dānija",
+     "aliases": [
+      "Denmark",
+      "Denmark proper",
+      "metropolitan Denmark",
+      "Dania",
+      "Danmark",
+      "Danemark"
+     ],
+     "value": "1622,41 punkti"
     },
     {
      "rank": 22,
-     "name": "654321",
-     "aliases": []
+     "name": "Austrija",
+     "aliases": [
+      "Austria",
+      "Republic of Austria"
+     ],
+     "value": "1602,21 punkti"
     },
     {
      "rank": 23,
-     "name": "123321",
-     "aliases": []
+     "name": "Irāna",
+     "aliases": [
+      "Iran",
+      "Irānas Islāma Republika",
+      "Islamic Republic of Iran",
+      "Islamic Rep. Iran",
+      "IR Iran"
+     ],
+     "value": "1597,59 punkti"
     },
     {
      "rank": 24,
-     "name": "666666",
-     "aliases": []
+     "name": "Ekvadora",
+     "aliases": [
+      "Ecuador",
+      "Ekvadoras Republika",
+      "Republic of Ecuador",
+      "Republic of the Equator",
+      "Republic of Equator",
+      "The Ecuadorian State"
+     ],
+     "value": "1593,34 punkti"
     },
     {
      "rank": 25,
-     "name": "1qaz2wsx",
-     "aliases": []
+     "name": "Kanāda",
+     "aliases": [
+      "Canada"
+     ],
+     "value": "1586,12 punkti"
     },
     {
      "rank": 26,
-     "name": "myspace1",
-     "aliases": []
+     "name": "Ēģipte",
+     "aliases": [
+      "Egypt",
+      "Republic of Egypt",
+      "Arab Republic of Egypt",
+      "Arab Rep. Egypt",
+      "Rep. Egypt",
+      "Misr"
+     ],
+     "value": "1580,49 punkti"
     },
     {
      "rank": 27,
-     "name": "121212",
-     "aliases": []
+     "name": "Austrālija",
+     "aliases": [
+      "Australia",
+      "Commonwealth of Australia",
+      "Straya",
+      "Aussieland",
+      "Stralia",
+      "New Holland",
+      "New Hollandia",
+      "Nova Hollandia",
+      "Down Under",
+      "Stria",
+      "The Commonwealth of Australia",
+      "'Straya"
+     ],
+     "value": "1576,9 punkti"
     },
     {
      "rank": 28,
-     "name": "homelesspa",
-     "aliases": []
+     "name": "Ziloņkaula Krasts",
+     "aliases": [
+      "Kotdivuāra",
+      "Ivory Coast",
+      "🇨🇮",
+      "Kotdivuāras Republika",
+      "Republic of Côte d'Ivoire",
+      "Cote d'Ivoire",
+      "Republic of Cote d'Ivoire",
+      "Côte-d'Ivoire",
+      "Cote d'lvoire",
+      "Cote Ivoire",
+      "Republic of Ivory Coast",
+      "Cote-d'Ivoire",
+      "Republic of the Ivory Coast",
+      "The Ivory Coast",
+      "Côte d'Ivoire"
+     ],
+     "value": "1565,93 punkti"
     },
     {
      "rank": 29,
-     "name": "123qwe",
-     "aliases": []
+     "name": "Nigērija",
+     "aliases": [
+      "Nigeria",
+      "Nigērijas Federālā Republika",
+      "Federal Republic of Nigeria",
+      "Naija"
+     ],
+     "value": "1564,18 punkti"
     },
     {
      "rank": 30,
-     "name": "a123456",
-     "aliases": []
+     "name": "Dienvidkoreja",
+     "aliases": [
+      "South Korea",
+      "Republic of Korea",
+      "Rep. Korea",
+      "S. Korea",
+      "Korea Republic",
+      "Hanguk",
+      "Daehan Minguk",
+      "Daehanminguk",
+      "Korea (South)",
+      "Choson",
+      "Silla"
+     ],
+     "value": "1560,02 punkti"
     },
     {
      "rank": 31,
-     "name": "123abc",
-     "aliases": []
+     "name": "Paragvaja",
+     "aliases": [
+      "Paraguay",
+      "Republic of Paraguay",
+      "Heart of South America"
+     ],
+     "value": "1559,89 punkti"
     },
     {
      "rank": 32,
-     "name": "1q2w3e4r",
-     "aliases": []
+     "name": "Alžīrija",
+     "aliases": [
+      "Algeria",
+      "People's Democratic Republic of Algeria",
+      "Dzayer",
+      "Djazaïr"
+     ],
+     "value": "1557,94 punkti"
     },
     {
      "rank": 33,
-     "name": "qwe123",
-     "aliases": []
+     "name": "Turcija",
+     "aliases": [
+      "Turkey",
+      "Turcijas Republika",
+      "Republic of Türkiye",
+      "Republic of Turkey",
+      "Türkiye"
+     ],
+     "value": "1556,22 punkti"
     },
     {
      "rank": 34,
-     "name": "7777777",
-     "aliases": []
+     "name": "Zviedrija",
+     "aliases": [
+      "Sweden",
+      "Kingdom of Sweden",
+      "Swedish Kingdom"
+     ],
+     "value": "1549,05 punkti"
     },
     {
      "rank": 35,
-     "name": "qwerty123",
-     "aliases": []
+     "name": "Krievija",
+     "aliases": [
+      "Russia",
+      "Russian Federation"
+     ],
+     "value": "1545,59 punkti"
     },
     {
      "rank": 36,
-     "name": "target123",
-     "aliases": []
+     "name": "Ukraina",
+     "aliases": [
+      "Ukraine",
+      "Ukrainia",
+      "Ukr.",
+      "Ukraïna"
+     ],
+     "value": "1530,59 punkti"
     },
     {
      "rank": 37,
-     "name": "tinkle",
-     "aliases": []
+     "name": "Ungārija",
+     "aliases": [
+      "Hungary"
+     ],
+     "value": "1514,7 punkti"
     },
     {
      "rank": 38,
-     "name": "987654321",
-     "aliases": []
+     "name": "Polija",
+     "aliases": [
+      "Poland",
+      "Republic of Poland"
+     ],
+     "value": "1506,49 punkti"
     },
     {
      "rank": 39,
-     "name": "qwerty1",
-     "aliases": []
+     "name": "Kongo DR",
+     "aliases": [
+      "DR Kongo",
+      "Kongo Demokrātiskā Republika",
+      "Democratic Republic of the Congo",
+      "DR Congo",
+      "Democratic Republic of Congo",
+      "Dem. Republic of the Congo",
+      "Dem. Republic of Congo",
+      "Dem. Rep. Congo",
+      "Congo (Kinshasa)",
+      "D.R.C.",
+      "Congo DR"
+     ],
+     "value": "1503,08 punkti"
     },
     {
      "rank": 40,
-     "name": "222222",
-     "aliases": []
+     "name": "Grieķija",
+     "aliases": [
+      "Greece",
+      "Hellenic Republic",
+      "Greek Republic",
+      "Hellas, Greece"
+     ],
+     "value": "1502,14 punkti"
     },
     {
      "rank": 41,
-     "name": "zxcvbnm",
-     "aliases": []
+     "name": "Velsa",
+     "aliases": [
+      "Wales"
+     ],
+     "value": "1500,99 punkti"
     },
     {
      "rank": 42,
-     "name": "1g2w3e4r",
-     "aliases": []
+     "name": "Kamerūna",
+     "aliases": [
+      "Cameroon",
+      "Kamerūnas Republika",
+      "Republic of Cameroon"
+     ],
+     "value": "1495,84 punkti"
     },
     {
      "rank": 43,
-     "name": "gwerty",
-     "aliases": []
+     "name": "Mali",
+     "aliases": [
+      "Republic of Mali"
+     ],
+     "value": "1485,35 punkti"
     },
     {
      "rank": 44,
-     "name": "zag12wsx",
-     "aliases": []
+     "name": "Skotija",
+     "aliases": [
+      "Scotland",
+      "Alba",
+      "Scotland, United Kingdom",
+      "Caledonia",
+      "Scot"
+     ],
+     "value": "1484,84 punkti"
     },
     {
      "rank": 45,
-     "name": "gwerty123",
-     "aliases": []
+     "name": "Panama",
+     "aliases": [
+      "Republic of Panama"
+     ],
+     "value": "1481,68 punkti"
     },
     {
      "rank": 46,
-     "name": "555555",
-     "aliases": []
+     "name": "Serbija",
+     "aliases": [
+      "Serbia",
+      "Serbijas Republika",
+      "Republic of Serbia"
+     ],
+     "value": "1470,66 punkti"
     },
     {
      "rank": 47,
-     "name": "fuckyou",
-     "aliases": []
+     "name": "Slovākija",
+     "aliases": [
+      "Slovakia",
+      "Slovak Republic"
+     ],
+     "value": "1469 punkti"
     },
     {
      "rank": 48,
-     "name": "112233",
-     "aliases": []
+     "name": "Dienvidāfrika",
+     "aliases": [
+      "South Africa",
+      "Dienvidāfrikas Republika",
+      "Republic of South Africa",
+      "R.S.A."
+     ],
+     "value": "1468,62 punkti"
     },
     {
      "rank": 49,
-     "name": "asdfghjkl",
-     "aliases": []
+     "name": "Slovēnija",
+     "aliases": [
+      "Slovenia",
+      "Slovenija",
+      "Republic of Slovenia"
+     ],
+     "value": "1462,01 punkti"
     },
     {
      "rank": 50,
-     "name": "1q2w3e",
-     "aliases": []
+     "name": "Venecuēla",
+     "aliases": [
+      "Venezuela",
+      "Venecuēlas Bolivara Republika",
+      "Bolivarian Republic of Venezuela",
+      "BR Venezuela",
+      "Republic of Venezuela"
+     ],
+     "value": "1461,58 punkti"
     },
     {
      "rank": 51,
-     "name": "123123123",
-     "aliases": []
+     "name": "Čīle",
+     "aliases": [
+      "Chile",
+      "Republic of Chile"
+     ],
+     "value": "1458,87 punkti"
     },
     {
      "rank": 52,
-     "name": "qazwsx",
-     "aliases": []
+     "name": "Peru",
+     "aliases": [
+      "Republic of Peru",
+      "Republica del Peru"
+     ],
+     "value": "1454,73 punkti"
     },
     {
      "rank": 53,
-     "name": "computer",
-     "aliases": []
+     "name": "Čehija",
+     "aliases": [
+      "Czech Republic",
+      "Czechia",
+      "the Czech Republic"
+     ],
+     "value": "1451,42 punkti"
     },
     {
      "rank": 54,
-     "name": "princess",
-     "aliases": []
+     "name": "Saūda Arābija",
+     "aliases": [
+      "Saudi Arabia",
+      "Kingdom of Saudi Arabia",
+      "Saudi"
+     ],
+     "value": "1443,94 punkti"
     },
     {
      "rank": 55,
-     "name": "12345a",
-     "aliases": []
+     "name": "Kostarika",
+     "aliases": [
+      "Costa Rica",
+      "Republic of Costa Rica"
+     ],
+     "value": "1440 punkti"
     },
     {
      "rank": 56,
-     "name": "ashley",
-     "aliases": []
+     "name": "Īrija",
+     "aliases": [
+      "Ireland",
+      "Republic of Ireland",
+      "Īrijas republika",
+      "Southern Ireland",
+      "Irish Republic"
+     ],
+     "value": "1439,39 punkti"
     },
     {
      "rank": 57,
-     "name": "159753",
-     "aliases": []
+     "name": "Bosnija un Hercegovina",
+     "aliases": [
+      "Bosnia and Herzegovina",
+      "Bosnia-Herzegovina",
+      "Bosnia & Herzegovina",
+      "Bosnia and Hercegovina"
+     ],
+     "value": "1431,15 punkti"
     },
     {
      "rank": 58,
-     "name": "michael",
-     "aliases": []
+     "name": "Rumānija",
+     "aliases": [
+      "Romania",
+      "Roumania",
+      "Rumania"
+     ],
+     "value": "1429,9 punkti"
     },
     {
      "rank": 59,
-     "name": "football",
-     "aliases": []
+     "name": "Burkinafaso",
+     "aliases": [
+      "Burkina Faso",
+      "Republic of Upper Volta (-1984)",
+      "Republic of Burkina Faso"
+     ],
+     "value": "1422,07 punkti"
     },
     {
      "rank": 60,
-     "name": "sunshine",
-     "aliases": []
+     "name": "Uzbekistāna",
+     "aliases": [
+      "Uzbekistan",
+      "Republic of Uzbekistan"
+     ],
+     "value": "1418,1 punkti"
     },
     {
      "rank": 61,
-     "name": "1234qwer",
-     "aliases": []
+     "name": "Katara",
+     "aliases": [
+      "Qatar",
+      "Kataras Valsts",
+      "State of Qatar"
+     ],
+     "value": "1409,34 punkti"
     },
     {
      "rank": 62,
-     "name": "iloveyou1",
-     "aliases": []
+     "name": "Irāka",
+     "aliases": [
+      "Iraq",
+      "Republic of Iraq"
+     ],
+     "value": "1400,66 punkti"
     },
     {
      "rank": 63,
-     "name": "aaaaaa",
-     "aliases": []
+     "name": "Ziemeļīrija",
+     "aliases": [
+      "Northern Ireland",
+      "North Ireland",
+      "N. Ireland",
+      "The North",
+      "Tuaisceart Éireann",
+      "The Six Counties"
+     ],
+     "value": "1395,22 punkti"
     },
     {
      "rank": 64,
-     "name": "fuckyou1",
-     "aliases": []
+     "name": "Tunisija",
+     "aliases": [
+      "Tunisia",
+      "Republic of Tunisia",
+      "Tunisian Republic"
+     ],
+     "value": "1392,58 punkti"
     },
     {
      "rank": 65,
-     "name": "789456123",
-     "aliases": []
+     "name": "Albānija",
+     "aliases": [
+      "Albania",
+      "Albānijas Republika",
+      "Republic of Albania",
+      "Shqipërisë",
+      "People's Socialist Republic of Albania",
+      "People's Republic of Albania",
+      "Republika Popullore Socialiste e Shqiperise",
+      "Republika Popullore e Shqiperise"
+     ],
+     "value": "1388,42 punkti"
     },
     {
      "rank": 66,
-     "name": "daniel",
-     "aliases": []
+     "name": "Apvienotie Arābu Emirāti",
+     "aliases": [
+      "United Arab Emirates",
+      "U.A.E.",
+      "Emirates",
+      "the United Arab Emirates",
+      "the UAE",
+      "the U.A.E.",
+      "the Emirates"
+     ],
+     "value": "1385,91 punkti"
     },
     {
      "rank": 67,
-     "name": "777777",
-     "aliases": []
+     "name": "Jamaika",
+     "aliases": [
+      "Jamaica",
+      "Commonwealth of Jamaica"
+     ],
+     "value": "1376,81 punkti"
     },
     {
      "rank": 68,
-     "name": "princess1",
-     "aliases": []
+     "name": "Hondurasa",
+     "aliases": [
+      "Honduras",
+      "Republic of Honduras",
+      "Honduran Republic"
+     ],
+     "value": "1373,07 punkti"
     },
     {
      "rank": 69,
-     "name": "123654",
-     "aliases": []
+     "name": "Gana",
+     "aliases": [
+      "Ghana"
+     ],
+     "value": "1367,02 punkti"
     },
     {
      "rank": 70,
-     "name": "11111",
-     "aliases": []
+     "name": "Islande",
+     "aliases": [
+      "Iceland",
+      "Īslande",
+      "Republic of Iceland",
+      "Ysland",
+      "Isl.",
+      "Icelandic republic"
+     ],
+     "value": "1361,15 punkti"
     },
     {
      "rank": 71,
-     "name": "asdfgh",
-     "aliases": []
+     "name": "Kaboverde",
+     "aliases": [
+      "Cape Verde",
+      "🇨🇻",
+      "Zaļais Rags",
+      "Zaļā raga salas",
+      "Kaboverdes Republika",
+      "Republic of Cape Verde",
+      "Republic of Cabo Verde",
+      "Cape Verde Islands",
+      "Cabo Verde"
+     ],
+     "value": "1360,08 punkti"
     },
     {
      "rank": 72,
-     "name": "999999",
-     "aliases": []
+     "name": "Jordānija",
+     "aliases": [
+      "Jordan",
+      "Hashemite Kingdom of Jordan",
+      "Kingdom of Jordan",
+      "Yarden",
+      "Giordania",
+      "ISO 3166-1:JO",
+      "State of Jordan"
+     ],
+     "value": "1357,97 punkti"
     },
     {
      "rank": 73,
-     "name": "11111111",
-     "aliases": []
+     "name": "Ziemeļmaķedonija",
+     "aliases": [
+      "North Macedonia",
+      "Maķedonija",
+      "Ziemeļu Maķedonijas Republika",
+      "Ziemeļmaķedonijas Republika",
+      "Ziemeļu Maķedonija",
+      "Republic of North Macedonia",
+      "FYR Macedonia",
+      "Former Yugoslav Republic of Macedonia",
+      "Republic of Macedonia",
+      "Makedonia",
+      "Macedonia"
+     ],
+     "value": "1339,35 punkti"
     },
     {
      "rank": 74,
-     "name": "passer2009",
-     "aliases": []
+     "name": "Gruzija",
+     "aliases": [
+      "Georgia",
+      "Republic of Georgia",
+      "Georgia (country)",
+      "Georgia (Sakartvelo)",
+      "Sakartvelo"
+     ],
+     "value": "1335,73 punkti"
     },
     {
      "rank": 75,
-     "name": "888888",
-     "aliases": []
+     "name": "Somija",
+     "aliases": [
+      "Finland",
+      "Republic of Finland",
+      "Finnia",
+      "Land of Thousand Lakes",
+      "Suomen tasavalta",
+      "Republiken Finland"
+     ],
+     "value": "1335 punkti"
     },
     {
      "rank": 76,
-     "name": "love",
-     "aliases": []
+     "name": "Izraēla",
+     "aliases": [
+      "Israel",
+      "State of Israel",
+      "Yisrael"
+     ],
+     "value": "1329,25 punkti"
     },
     {
      "rank": 77,
-     "name": "abcd1234",
-     "aliases": []
+     "name": "Melnkalne",
+     "aliases": [
+      "Montenegro",
+      "Republic of Montenegro",
+      "Cernogoria"
+     ],
+     "value": "1324,74 punkti"
     },
     {
      "rank": 78,
-     "name": "shadow",
-     "aliases": []
+     "name": "Kosova",
+     "aliases": [
+      "Kosovo",
+      "Kosovas Republika",
+      "Republic of Kosovo"
+     ],
+     "value": "1322,1 punkti"
     },
     {
      "rank": 79,
-     "name": "football1",
-     "aliases": []
+     "name": "Bolīvija",
+     "aliases": [
+      "Bolivia",
+      "Plurinational State of Bolivia",
+      "Republic of Bolivia",
+      "Bolivia (Plurinational State of)"
+     ],
+     "value": "1315,8 punkti"
     },
     {
      "rank": 80,
-     "name": "love123",
-     "aliases": []
+     "name": "Gvineja",
+     "aliases": [
+      "Guinea",
+      "🇬🇳",
+      "Gvineja-Konakri",
+      "Gvinejas Republika",
+      "Guinea-Conakry",
+      "Republic of Guinea"
+     ],
+     "value": "1305,25 punkti"
     },
     {
      "rank": 81,
-     "name": "superman",
-     "aliases": []
+     "name": "Kirasao",
+     "aliases": [
+      "Curaçao",
+      "Island Territory of Curaçao",
+      "Curacau",
+      "Curaçoa",
+      "Curaςao",
+      "Curocao",
+      "ISO 3166-1:CW",
+      "Curazao",
+      "Country of Curaçao"
+     ],
+     "value": "1300,27 punkti"
     },
     {
      "rank": 82,
-     "name": "jordan23",
-     "aliases": []
+     "name": "Omāna",
+     "aliases": [
+      "Oman",
+      "Sultanate of Oman",
+      "Uman"
+     ],
+     "value": "1298,49 punkti"
     },
     {
      "rank": 83,
-     "name": "jessica",
-     "aliases": []
+     "name": "Angola",
+     "aliases": [
+      "Republic of Angola",
+      "Ngola"
+     ],
+     "value": "1292,86 punkti"
     },
     {
      "rank": 84,
-     "name": "monkey1",
-     "aliases": []
+     "name": "Jaunzēlande",
+     "aliases": [
+      "New Zealand",
+      "Dominion of New Zealand",
+      "Aotearoa New Zealand"
+     ],
+     "value": "1283,46 punkti"
     },
     {
      "rank": 85,
-     "name": "12qwaszx",
-     "aliases": []
+     "name": "Benina",
+     "aliases": [
+      "Benin",
+      "🇧🇯",
+      "Beninas Republika",
+      "Dahomeja",
+      "Republic of Benin"
+     ],
+     "value": "1281,5 punkti"
     },
     {
      "rank": 86,
-     "name": "a12345",
-     "aliases": []
+     "name": "Haiti",
+     "aliases": [
+      "Haiti Republika",
+      "Republic of Haiti",
+      "Hayti",
+      "Haitian Republic",
+      "Ayiti"
+     ],
+     "value": "1272,82 punkti"
     },
     {
      "rank": 87,
-     "name": "baseball",
-     "aliases": []
+     "name": "Gabona",
+     "aliases": [
+      "Gabon",
+      "Gabonas Republika",
+      "Gabonese Republic",
+      "République Gabonaise",
+      "Republique Gabonaise"
+     ],
+     "value": "1269,58 punkti"
     },
     {
      "rank": 88,
-     "name": "123456789a",
-     "aliases": []
+     "name": "Sīrija",
+     "aliases": [
+      "Syria",
+      "Syrian Arab Republic",
+      "Sūriyā"
+     ],
+     "value": "1269,3 punkti"
     },
     {
      "rank": 89,
-     "name": "killer",
-     "aliases": []
+     "name": "Uganda",
+     "aliases": [
+      "Republic of Uganda",
+      "The Republic of Uganda",
+      "Ugandah",
+      "+256",
+      "Ouganda",
+      "Pearl of Africa"
+     ],
+     "value": "1269,12 punkti"
     },
     {
      "rank": 90,
-     "name": "asdf",
-     "aliases": []
+     "name": "Taizeme",
+     "aliases": [
+      "Thailand",
+      "Kingdom of Thailand",
+      "Kingdom of Siam",
+      "The Kingdom of Thailand",
+      "The Kingdom of Siam",
+      "Thai",
+      "Ratcha-anachak Thai",
+      "Prathet Thai"
+     ],
+     "value": "1257,91 punkti"
     },
     {
      "rank": 91,
-     "name": "samsung",
-     "aliases": []
+     "name": "Zambija",
+     "aliases": [
+      "Zambia",
+      "Republic of Zambia"
+     ],
+     "value": "1252,32 punkti"
     },
     {
      "rank": 92,
-     "name": "master",
-     "aliases": []
+     "name": "Palestīna",
+     "aliases": [
+      "Palestīnas Valsts",
+      "Palestine",
+      "State of Palestine"
+     ],
+     "value": "1250,89 punkti"
     },
     {
      "rank": 93,
-     "name": "azerty",
-     "aliases": []
+     "name": "Bulgārija",
+     "aliases": [
+      "Bulgaria",
+      "Bulgārijas Republika",
+      "Republic of Bulgaria",
+      "Bulgarian Republic"
+     ],
+     "value": "1247,37 punkti"
     },
     {
      "rank": 94,
-     "name": "charlie",
-     "aliases": []
+     "name": "Baltkrievija",
+     "aliases": [
+      "Belarus",
+      "White Russia",
+      "White Ruthenia",
+      "Republic of Belarus",
+      "Byeloruss",
+      "Bielorussia",
+      "Belorussia",
+      "Byelorussia",
+      "Respublika Belarus'",
+      "Respublika Bielaruś",
+      "Bielaruś"
+     ],
+     "value": "1245,67 punkti"
     },
     {
      "rank": 95,
-     "name": "asd123",
-     "aliases": []
+     "name": "Ķīna",
+     "aliases": [
+      "People's Republic of China",
+      "Ķīnas Tautas Republika",
+      "The People's Republic of China",
+      "PR China",
+      "Chinese People's Republic",
+      "Chinese PR",
+      "China PR",
+      "Communist China",
+      "Mainland China",
+      "Red China"
+     ],
+     "value": "1245,57 punkti"
     },
     {
      "rank": 96,
-     "name": "soccer",
-     "aliases": []
+     "name": "Bahreina",
+     "aliases": [
+      "Bahrain",
+      "Kingdom of Bahrain",
+      "Bahrein Islands",
+      "ISO 3166-1:BH",
+      "Mamlakat al-Baḥrayn",
+      "Dawlat al-Bahrain"
+     ],
+     "value": "1243,72 punkti"
     },
     {
      "rank": 97,
-     "name": "FQRG7CS493",
-     "aliases": []
+     "name": "Gvatemala",
+     "aliases": [
+      "Guatemala",
+      "Republic of Guatemala"
+     ],
+     "value": "1234,29 punkti"
     },
     {
      "rank": 98,
-     "name": "88888888",
-     "aliases": []
+     "name": "Mozambika",
+     "aliases": [
+      "Mozambique",
+      "🇲🇿",
+      "Mozambikas Republika",
+      "Moçambique",
+      "República de Moçambique",
+      "Republic of Mozambique"
+     ],
+     "value": "1230,92 punkti"
     },
     {
      "rank": 99,
-     "name": "jordan",
-     "aliases": []
+     "name": "Vjetnama",
+     "aliases": [
+      "Vietnam",
+      "Socialist Republic of Viet Nam"
+     ],
+     "value": "1228,34 punkti"
     },
     {
      "rank": 100,
-     "name": "michael1",
-     "aliases": []
+     "name": "Tadžikistāna",
+     "aliases": [
+      "Tajikistan",
+      "Republic of Tajikistan"
+     ],
+     "value": "1219,95 punkti"
     }
    ]
   },
@@ -5348,7 +5998,7 @@
    "id": "p-rich",
    "prompt": "Nosauc vienu no 100 bagātākajiem cilvēkiem pasaulē.",
    "metric": "Aptuvenā bagātība (USD)",
-   "datasetDate": "Skatīts 2026-12-30",
+   "datasetDate": "Skatīts 2026-12-31",
    "sourceName": "Forbes reāllaika miljardieru saraksts",
    "sourceUrl": "https://www.forbes.com/real-time-billionaires/",
    "entries": [
@@ -6298,599 +6948,707 @@
    ]
   },
   {
-   "id": "p-steam",
-   "prompt": "Nosauc vienu no 100 spēlētākajām spēlēm Steam platformā.",
-   "metric": "Vieta pēc lielākā vienlaicīgo spēlētāju skaita",
-   "datasetDate": "Steam dati 2026-12-28",
-   "sourceName": "Steam Charts",
-   "sourceUrl": "https://store.steampowered.com/charts/mostplayed",
+   "id": "p-places",
+   "prompt": "Nosauc vienu no 100 lielākajām Latvijas pilsētām vai pagastiem pēc iedzīvotāju skaita.",
+   "metric": "Iedzīvotāju skaits 2026. gada sākumā",
+   "datasetDate": "2026. gada 1. janvāris",
+   "sourceName": "Centrālā statistikas pārvalde",
+   "sourceUrl": "https://data.stat.gov.lv/pxweb/lv/OSP_PUB/START__POP__IR__IRS/IRS051/",
    "entries": [
     {
      "rank": 1,
-     "name": "Counter-Strike 2",
-     "aliases": [
-      "Counter-Strike",
-      "CS2",
-      "CS",
-      "Counter Strike",
-      "CSGO",
-      "CS:GO"
-     ]
+     "name": "Rīga",
+     "aliases": [],
+     "value": "588 911 iedz."
     },
     {
      "rank": 2,
-     "name": "Dota 2",
-     "aliases": [
-      "Dota"
-     ]
+     "name": "Daugavpils",
+     "aliases": [],
+     "value": "77 486 iedz."
     },
     {
      "rank": 3,
-     "name": "PUBG: BATTLEGROUNDS",
-     "aliases": [
-      "PUBG",
-      "PlayerUnknown’s Battlegrounds"
-     ]
+     "name": "Liepāja",
+     "aliases": [],
+     "value": "66 746 iedz."
     },
     {
      "rank": 4,
-     "name": "Wallpaper Engine",
-     "aliases": []
+     "name": "Jelgava",
+     "aliases": [],
+     "value": "54 408 iedz."
     },
     {
      "rank": 5,
-     "name": "Path of Exile 2",
-     "aliases": [
-      "Path of Exile"
-     ]
+     "name": "Jūrmala",
+     "aliases": [],
+     "value": "52 926 iedz."
     },
     {
      "rank": 6,
-     "name": "ROB RUN",
-     "aliases": []
+     "name": "Ventspils",
+     "aliases": [],
+     "value": "32 479 iedz."
     },
     {
      "rank": 7,
-     "name": "Deadlock",
-     "aliases": []
+     "name": "Rēzekne",
+     "aliases": [],
+     "value": "25 978 iedz."
     },
     {
      "rank": 8,
-     "name": "ALL PASSENGERS BUCKLE UP Demo",
-     "aliases": []
+     "name": "Valmiera",
+     "aliases": [],
+     "value": "22 746 iedz."
     },
     {
      "rank": 9,
-     "name": "Apex Legends",
-     "aliases": [
-      "Apex"
-     ]
+     "name": "Ogre",
+     "aliases": [],
+     "value": "22 499 iedz."
     },
     {
      "rank": 10,
-     "name": "Slay the Spire 2",
-     "aliases": [
-      "Slay the Spire"
-     ]
+     "name": "Jēkabpils",
+     "aliases": [],
+     "value": "20 685 iedz."
     },
     {
      "rank": 11,
-     "name": "Tom Clancy's Rainbow Six Siege",
-     "aliases": []
+     "name": "Salaspils",
+     "aliases": [],
+     "value": "17 817 iedz."
     },
     {
      "rank": 12,
-     "name": "War Thunder",
-     "aliases": []
+     "name": "Mārupe",
+     "aliases": [],
+     "value": "17 058 iedz."
     },
     {
      "rank": 13,
-     "name": "Marvel Rivals",
-     "aliases": []
+     "name": "Tukums",
+     "aliases": [],
+     "value": "16 033 iedz."
     },
     {
      "rank": 14,
-     "name": "Call of Duty",
-     "aliases": []
+     "name": "Cēsis",
+     "aliases": [],
+     "value": "14 899 iedz."
     },
     {
      "rank": 15,
-     "name": "Dead by Daylight",
-     "aliases": []
+     "name": "Sigulda",
+     "aliases": [],
+     "value": "14 784 iedz."
     },
     {
      "rank": 16,
-     "name": "Terraria",
-     "aliases": []
+     "name": "Stopiņu pagasts",
+     "aliases": [
+      "Stopiņu pag."
+     ],
+     "value": "14 444 iedz."
     },
     {
      "rank": 17,
-     "name": "Stardew Valley",
-     "aliases": []
+     "name": "Ķekavas pagasts",
+     "aliases": [
+      "Ķekavas pag."
+     ],
+     "value": "12 804 iedz."
     },
     {
      "rank": 18,
-     "name": "Geometry Dash",
-     "aliases": []
+     "name": "Babītes pagasts",
+     "aliases": [
+      "Babītes pag."
+     ],
+     "value": "11 750 iedz."
     },
     {
      "rank": 19,
-     "name": "Rust",
-     "aliases": []
+     "name": "Olaines pagasts",
+     "aliases": [
+      "Olaines pag."
+     ],
+     "value": "11 482 iedz."
     },
     {
      "rank": 20,
-     "name": "Warframe",
-     "aliases": []
+     "name": "Carnikavas pagasts",
+     "aliases": [
+      "Carnikavas pag."
+     ],
+     "value": "10 892 iedz."
     },
     {
      "rank": 21,
-     "name": "Overwatch",
-     "aliases": []
+     "name": "Garkalnes pagasts",
+     "aliases": [
+      "Garkalnes pag."
+     ],
+     "value": "10 743 iedz."
     },
     {
      "rank": 22,
-     "name": "Limbus Company",
-     "aliases": []
+     "name": "Kuldīga",
+     "aliases": [],
+     "value": "9855 iedz."
     },
     {
      "rank": 23,
-     "name": "Left 4 Dead 2",
-     "aliases": [
-      "Left 4 Dead"
-     ]
+     "name": "Olaine",
+     "aliases": [],
+     "value": "9580 iedz."
     },
     {
      "rank": 24,
-     "name": "HELLDIVERS 2",
-     "aliases": [
-      "HELLDIVERS"
-     ]
+     "name": "Bauska",
+     "aliases": [],
+     "value": "9566 iedz."
     },
     {
      "rank": 25,
-     "name": "Team Fortress 2",
-     "aliases": [
-      "Team Fortress"
-     ]
+     "name": "Saldus",
+     "aliases": [],
+     "value": "9492 iedz."
     },
     {
      "rank": 26,
-     "name": "Cyberpunk 2077",
-     "aliases": [
-      "Cyberpunk"
-     ]
+     "name": "Talsi",
+     "aliases": [],
+     "value": "8637 iedz."
     },
     {
      "rank": 27,
-     "name": "Red Dead Redemption 2",
-     "aliases": [
-      "Red Dead Redemption"
-     ]
+     "name": "Dobele",
+     "aliases": [],
+     "value": "8429 iedz."
     },
     {
      "rank": 28,
-     "name": "Grand Theft Auto V Enhanced",
+     "name": "Mārupes pagasts",
      "aliases": [
-      "GTA 5",
-      "GTA V",
-      "GTA",
-      "Grand Theft Auto"
-     ]
+      "Mārupes pag."
+     ],
+     "value": "7777 iedz."
     },
     {
      "rank": 29,
-     "name": "The Binding of Isaac: Rebirth",
-     "aliases": [
-      "The Binding of Isaac"
-     ]
+     "name": "Ādaži",
+     "aliases": [],
+     "value": "7683 iedz."
     },
     {
      "rank": 30,
-     "name": "EA SPORTS FC 27",
-     "aliases": [
-      "EA SPORTS FC"
-     ]
+     "name": "Ikšķile",
+     "aliases": [],
+     "value": "7412 iedz."
     },
     {
      "rank": 31,
-     "name": "Euro Truck Simulator 2",
+     "name": "Ropažu pagasts",
      "aliases": [
-      "Euro Truck Simulator"
-     ]
+      "Ropažu pag."
+     ],
+     "value": "7304 iedz."
     },
     {
      "rank": 32,
-     "name": "VRChat",
-     "aliases": []
+     "name": "Ludza",
+     "aliases": [],
+     "value": "7054 iedz."
     },
     {
      "rank": 33,
-     "name": "R.E.P.O.",
-     "aliases": []
+     "name": "Baloži",
+     "aliases": [],
+     "value": "6795 iedz."
     },
     {
      "rank": 34,
-     "name": "Battlefield 6",
-     "aliases": [
-      "Battlefield"
-     ]
+     "name": "Gulbene",
+     "aliases": [],
+     "value": "6683 iedz."
     },
     {
      "rank": 35,
-     "name": "BeamNG.drive",
-     "aliases": []
+     "name": "Krāslava",
+     "aliases": [],
+     "value": "6678 iedz."
     },
     {
      "rank": 36,
-     "name": "Baldur's Gate 3",
-     "aliases": [
-      "Baldur's Gate"
-     ]
+     "name": "Aizkraukle",
+     "aliases": [],
+     "value": "6626 iedz."
     },
     {
-     "rank": 37,
-     "name": "Project Zomboid",
-     "aliases": []
+     "rank": 36,
+     "name": "Līvāni",
+     "aliases": [],
+     "value": "6626 iedz."
     },
     {
      "rank": 38,
-     "name": "Don't Starve Together",
-     "aliases": []
+     "name": "Madona",
+     "aliases": [],
+     "value": "6502 iedz."
     },
     {
      "rank": 39,
-     "name": "Grand Theft Auto V Legacy",
-     "aliases": []
+     "name": "Limbaži",
+     "aliases": [],
+     "value": "6410 iedz."
     },
     {
      "rank": 40,
-     "name": "NARAKA: BLADEPOINT",
-     "aliases": [
-      "NARAKA"
-     ]
+     "name": "Alūksne",
+     "aliases": [],
+     "value": "6104 iedz."
     },
     {
      "rank": 41,
-     "name": "tModLoader",
-     "aliases": []
+     "name": "Salaspils pagasts",
+     "aliases": [
+      "Salaspils pag."
+     ],
+     "value": "6098 iedz."
     },
     {
      "rank": 42,
-     "name": "Hollow Knight: Silksong",
-     "aliases": [
-      "Hollow Knight"
-     ]
+     "name": "Lielvārde",
+     "aliases": [],
+     "value": "5866 iedz."
     },
     {
      "rank": 43,
-     "name": "Palworld",
-     "aliases": []
+     "name": "Preiļi",
+     "aliases": [],
+     "value": "5724 iedz."
     },
     {
      "rank": 44,
-     "name": "ELDEN RING",
-     "aliases": []
+     "name": "Ādažu pagasts",
+     "aliases": [
+      "Ādažu pag."
+     ],
+     "value": "5566 iedz."
     },
     {
      "rank": 45,
-     "name": "Delta Force",
-     "aliases": []
+     "name": "Balvi",
+     "aliases": [],
+     "value": "5500 iedz."
     },
     {
      "rank": 46,
-     "name": "Hearts of Iron IV",
-     "aliases": []
+     "name": "Saulkrasti",
+     "aliases": [],
+     "value": "5311 iedz."
     },
     {
      "rank": 47,
-     "name": "Garry's Mod",
-     "aliases": []
+     "name": "Iecava",
+     "aliases": [],
+     "value": "5286 iedz."
     },
     {
      "rank": 48,
-     "name": "ARC Raiders",
-     "aliases": []
+     "name": "Smiltene",
+     "aliases": [],
+     "value": "4994 iedz."
     },
     {
      "rank": 49,
-     "name": "Rocket League",
-     "aliases": []
+     "name": "Ķekava",
+     "aliases": [],
+     "value": "4967 iedz."
     },
     {
      "rank": 50,
-     "name": "AION 2",
+     "name": "Inčukalna pagasts",
      "aliases": [
-      "AION"
-     ]
+      "Inčukalna pag."
+     ],
+     "value": "4807 iedz."
     },
     {
      "rank": 51,
-     "name": "Drunken Goddess Reflux",
-     "aliases": []
+     "name": "Valka",
+     "aliases": [],
+     "value": "4562 iedz."
     },
     {
      "rank": 52,
-     "name": "The Sims 4",
+     "name": "Cenu pagasts",
      "aliases": [
-      "The Sims"
-     ]
+      "Cenu pag."
+     ],
+     "value": "4436 iedz."
     },
     {
      "rank": 53,
-     "name": "The Elder Scrolls V: Skyrim Special Edition",
+     "name": "Naujenes pagasts",
      "aliases": [
-      "The Elder Scrolls V"
-     ]
+      "Naujenes pag."
+     ],
+     "value": "4186 iedz."
     },
     {
      "rank": 54,
-     "name": "eFootball",
-     "aliases": []
+     "name": "Ozolnieku pagasts",
+     "aliases": [
+      "Ozolnieku pag."
+     ],
+     "value": "4121 iedz."
     },
     {
      "rank": 55,
-     "name": "Football Manager 27",
+     "name": "Vecumnieku pagasts",
      "aliases": [
-      "Football Manager"
-     ]
+      "Vecumnieku pag."
+     ],
+     "value": "3821 iedz."
     },
     {
      "rank": 56,
-     "name": "WARDOGS",
-     "aliases": []
+     "name": "Krimuldas pagasts",
+     "aliases": [
+      "Krimuldas pag."
+     ],
+     "value": "3781 iedz."
     },
     {
      "rank": 57,
-     "name": "OBS Studio",
-     "aliases": []
+     "name": "Aizpute",
+     "aliases": [],
+     "value": "3763 iedz."
     },
     {
      "rank": 58,
-     "name": "Monster Hunter Wilds",
-     "aliases": []
+     "name": "Priekuļu pagasts",
+     "aliases": [
+      "Priekuļu pag."
+     ],
+     "value": "3732 iedz."
     },
     {
      "rank": 59,
-     "name": "PEAK",
-     "aliases": []
+     "name": "Grobiņa",
+     "aliases": [],
+     "value": "3686 iedz."
     },
     {
      "rank": 60,
-     "name": "Sid Meier’s Civilization VI",
-     "aliases": []
+     "name": "Baldone",
+     "aliases": [],
+     "value": "3676 iedz."
     },
     {
      "rank": 61,
-     "name": "Bongo Cat",
-     "aliases": []
+     "name": "Valmieras pagasts",
+     "aliases": [
+      "Valmieras pag."
+     ],
+     "value": "3478 iedz."
     },
     {
      "rank": 62,
-     "name": "Escape from Tarkov",
-     "aliases": []
+     "name": "Skrīveru pagasts",
+     "aliases": [
+      "Skrīveru pag."
+     ],
+     "value": "3337 iedz."
     },
     {
      "rank": 63,
-     "name": "Crosshair X",
-     "aliases": []
+     "name": "Mālpils pagasts",
+     "aliases": [
+      "Mālpils pag."
+     ],
+     "value": "3324 iedz."
     },
     {
      "rank": 64,
-     "name": "Mount & Blade II: Bannerlord",
+     "name": "Ogresgala pagasts",
      "aliases": [
-      "Mount & Blade II"
-     ]
+      "Ogresgala pag."
+     ],
+     "value": "3187 iedz."
     },
     {
      "rank": 65,
-     "name": "Street Fighter 6",
+     "name": "Rojas pagasts",
      "aliases": [
-      "Street Fighter"
-     ]
+      "Rojas pag."
+     ],
+     "value": "3183 iedz."
     },
     {
      "rank": 66,
-     "name": "Dub Night Live",
-     "aliases": []
+     "name": "Kandava",
+     "aliases": [],
+     "value": "3180 iedz."
     },
     {
      "rank": 67,
-     "name": "Yu-Gi-Oh! Master Duel",
-     "aliases": []
+     "name": "Skultes pagasts",
+     "aliases": [
+      "Skultes pag."
+     ],
+     "value": "3174 iedz."
     },
     {
      "rank": 68,
-     "name": "DayZ",
-     "aliases": []
+     "name": "Tīnūžu pagasts",
+     "aliases": [
+      "Tīnūžu pag."
+     ],
+     "value": "3124 iedz."
     },
     {
      "rank": 69,
-     "name": "Valheim",
-     "aliases": []
+     "name": "Vangaži",
+     "aliases": [],
+     "value": "3049 iedz."
     },
     {
      "rank": 70,
-     "name": "Forza Horizon 6",
+     "name": "Iecavas pagasts",
      "aliases": [
-      "Forza Horizon"
-     ]
+      "Iecavas pag."
+     ],
+     "value": "2865 iedz."
     },
     {
      "rank": 71,
-     "name": "The Witcher 3: Wild Hunt — Remastered",
-     "aliases": [
-      "The Witcher 3"
-     ]
+     "name": "Pļaviņas",
+     "aliases": [],
+     "value": "2835 iedz."
     },
     {
      "rank": 72,
-     "name": "Hollow Knight",
-     "aliases": []
+     "name": "Brocēni",
+     "aliases": [],
+     "value": "2827 iedz."
     },
     {
      "rank": 73,
-     "name": "Phantom Blade Zero",
-     "aliases": []
+     "name": "Glūdas pagasts",
+     "aliases": [
+      "Glūdas pag."
+     ],
+     "value": "2797 iedz."
     },
     {
      "rank": 74,
-     "name": "Probably Stolen - Cyberpunk Shopkeeper Sim",
+     "name": "Engures pagasts",
      "aliases": [
-      "Probably Stolen"
-     ]
+      "Engures pag."
+     ],
+     "value": "2694 iedz."
     },
     {
      "rank": 75,
-     "name": "Sons Of The Forest",
-     "aliases": []
+     "name": "Auru pagasts",
+     "aliases": [
+      "Auru pag."
+     ],
+     "value": "2690 iedz."
     },
     {
      "rank": 76,
-     "name": "Wuthering Waves",
-     "aliases": []
+     "name": "Viļāni",
+     "aliases": [],
+     "value": "2678 iedz."
     },
     {
      "rank": 77,
-     "name": "Farming Simulator 25",
+     "name": "Kocēnu pagasts",
      "aliases": [
-      "Farming Simulator"
-     ]
+      "Kocēnu pag."
+     ],
+     "value": "2677 iedz."
     },
     {
      "rank": 78,
-     "name": "Hogwarts Legacy",
-     "aliases": []
+     "name": "Smārdes pagasts",
+     "aliases": [
+      "Smārdes pag."
+     ],
+     "value": "2637 iedz."
     },
     {
      "rank": 79,
-     "name": "Ready or Not",
-     "aliases": []
+     "name": "Liepas pagasts",
+     "aliases": [
+      "Liepas pag."
+     ],
+     "value": "2617 iedz."
     },
     {
      "rank": 80,
-     "name": "It Takes Two",
-     "aliases": []
+     "name": "Rūjiena",
+     "aliases": [],
+     "value": "2565 iedz."
     },
     {
      "rank": 81,
-     "name": "ARK: Survival Ascended",
+     "name": "Dundagas pagasts",
      "aliases": [
-      "ARK"
-     ]
+      "Dundagas pag."
+     ],
+     "value": "2541 iedz."
     },
     {
      "rank": 82,
-     "name": "Phasmophobia",
-     "aliases": []
+     "name": "Saulkrastu pagasts",
+     "aliases": [
+      "Saulkrastu pag."
+     ],
+     "value": "2511 iedz."
     },
     {
      "rank": 83,
-     "name": "Brawlhalla",
-     "aliases": []
+     "name": "Salas pagasts (Jēkabpils novads)",
+     "aliases": [
+      "Salas pagasts",
+      "Salas pag."
+     ],
+     "value": "2477 iedz."
     },
     {
      "rank": 84,
-     "name": "RimWorld",
-     "aliases": []
+     "name": "Grobiņas pagasts",
+     "aliases": [
+      "Grobiņas pag."
+     ],
+     "value": "2456 iedz."
     },
     {
      "rank": 85,
-     "name": "EA SPORTS FC 26",
-     "aliases": [
-      "EA SPORTS FC"
-     ]
+     "name": "Salacgrīva",
+     "aliases": [],
+     "value": "2435 iedz."
     },
     {
      "rank": 86,
-     "name": "Total War: WARHAMMER III",
+     "name": "Īslīces pagasts",
      "aliases": [
-      "Total War"
-     ]
+      "Īslīces pag."
+     ],
+     "value": "2405 iedz."
     },
     {
      "rank": 87,
-     "name": "Assetto Corsa",
-     "aliases": []
+     "name": "Jaunsvirlaukas pagasts",
+     "aliases": [
+      "Jaunsvirlaukas pag."
+     ],
+     "value": "2404 iedz."
     },
     {
      "rank": 88,
-     "name": "Age of Empires II: Definitive Edition",
+     "name": "Nīcas pagasts",
      "aliases": [
-      "Age of Empires II"
-     ]
+      "Nīcas pag."
+     ],
+     "value": "2373 iedz."
     },
     {
      "rank": 89,
-     "name": "Schedule I",
-     "aliases": []
+     "name": "Maltas pagasts",
+     "aliases": [
+      "Maltas pag."
+     ],
+     "value": "2345 iedz."
     },
     {
      "rank": 90,
-     "name": "Moon Sweepers",
-     "aliases": []
+     "name": "Koknese",
+     "aliases": [],
+     "value": "2328 iedz."
     },
     {
      "rank": 91,
-     "name": "7 Days to Die",
-     "aliases": []
+     "name": "Drabešu pagasts",
+     "aliases": [
+      "Drabešu pag."
+     ],
+     "value": "2306 iedz."
     },
     {
      "rank": 92,
-     "name": "TBH: Task Bar Hero",
+     "name": "Sējas pagasts",
      "aliases": [
-      "TBH"
-     ]
+      "Sējas pag."
+     ],
+     "value": "2291 iedz."
     },
     {
      "rank": 93,
-     "name": "Warhammer 40,000: Space Marine 2",
+     "name": "Ģibuļu pagasts",
      "aliases": [
-      "Warhammer 40,000",
-      "Warhammer 40,000: Space Marine"
-     ]
+      "Ģibuļu pag."
+     ],
+     "value": "2208 iedz."
     },
     {
      "rank": 94,
-     "name": "ELDEN RING NIGHTREIGN",
-     "aliases": []
+     "name": "Lapmežciema pagasts",
+     "aliases": [
+      "Lapmežciema pag."
+     ],
+     "value": "2207 iedz."
     },
     {
      "rank": 95,
-     "name": "Bloons TD 6",
+     "name": "Raunas pagasts",
      "aliases": [
-      "Bloons TD"
-     ]
+      "Raunas pag."
+     ],
+     "value": "2171 iedz."
     },
     {
      "rank": 96,
-     "name": "Hunt: Showdown 1896",
+     "name": "Līgatnes pagasts",
      "aliases": [
-      "Hunt",
-      "Hunt: Showdown"
-     ]
+      "Līgatnes pag."
+     ],
+     "value": "2168 iedz."
     },
     {
      "rank": 97,
-     "name": "Enshrouded",
-     "aliases": []
+     "name": "Auce",
+     "aliases": [],
+     "value": "2131 iedz."
     },
     {
      "rank": 98,
-     "name": "Aniimo",
-     "aliases": []
+     "name": "Baldones pagasts",
+     "aliases": [
+      "Baldones pag."
+     ],
+     "value": "2109 iedz."
     },
     {
      "rank": 99,
-     "name": "Dressmaker",
-     "aliases": []
+     "name": "Silmalas pagasts",
+     "aliases": [
+      "Silmalas pag."
+     ],
+     "value": "2099 iedz."
     },
     {
      "rank": 100,
-     "name": "Arena Breakout: Infinite",
-     "aliases": [
-      "Arena Breakout"
-     ]
+     "name": "Ķegums",
+     "aliases": [],
+     "value": "2047 iedz."
     }
    ]
   },
@@ -6898,7 +7656,7 @@
    "id": "p-actors",
    "prompt": "Nosauc vienu no 100 ienesīgāko filmu galveno lomu aktieriem vai aktrisēm.",
    "metric": "Filmu galvenajās lomās kopējie ieņēmumi pasaules kinoteātros (USD)",
-   "datasetDate": "Skatīts 2026-12-30",
+   "datasetDate": "Skatīts 2026-12-31",
    "sourceName": "The Numbers",
    "sourceUrl": "https://www.the-numbers.com/box-office-star-records/worldwide/lifetime-acting/top-grossing-leading-stars",
    "entries": [
@@ -9116,15 +9874,6 @@
  ],
  "estimation": [
   {
-   "id": "e-bones",
-   "prompt": "Cik kaulu ir pieauguša cilvēka skeletā?",
-   "answer": 206,
-   "unit": "kauli",
-   "sourceUrl": "https://en.wikipedia.org/wiki/Human_skeleton",
-   "explanation": "Jaundzimušajam ir ap 270 kauliem, bet daži vēlāk saaug kopā.",
-   "tolerance": 0.412
-  },
-  {
    "id": "e-friends",
    "prompt": "Cik sēriju ir seriālam “Draugi”?",
    "answer": 236,
@@ -9132,6 +9881,15 @@
    "sourceUrl": "https://en.wikipedia.org/wiki/Friends",
    "explanation": "10 sezonās no 1994. līdz 2004. gadam.",
    "tolerance": 0.472
+  },
+  {
+   "id": "e-athletes26",
+   "prompt": "Cik sportistu pārstāvēja Latviju 2026. gada ziemas olimpiskajās spēlēs?",
+   "answer": 67,
+   "unit": "sportisti",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Latvia_at_the_2026_Winter_Olympics",
+   "explanation": "67 sportisti — tieši kā šīs ballītes nosaukumā! 52 vīrieši un 15 sievietes.",
+   "tolerance": 0.134
   },
   {
    "id": "e-eiffel",
@@ -9161,6 +9919,15 @@
    "tolerance": 0.01916
   },
   {
+   "id": "e-turnout26",
+   "prompt": "Cik procentu vēlētāju piedalījās 2026. gada Saeimas vēlēšanās?",
+   "answer": 51.79,
+   "unit": "%",
+   "sourceUrl": "https://en.wikipedia.org/wiki/2026_Latvian_parliamentary_election",
+   "explanation": "51,79% — zemākā aktivitāte Latvijas Saeimas vēlēšanu vēsturē.",
+   "tolerance": 0.1036
+  },
+  {
    "id": "e-endgame",
    "prompt": "Cik minūšu ilgst “Atriebēji: Noslēguma spēle”?",
    "answer": 181,
@@ -9168,24 +9935,6 @@
    "sourceUrl": "https://en.wikipedia.org/wiki/Avengers:_Endgame",
    "explanation": "181 minūte — trīs stundas un viena minūte.",
    "tolerance": 0.362
-  },
-  {
-   "id": "e-gauja",
-   "prompt": "Cik kilometru gara ir Gauja?",
-   "answer": 452,
-   "unit": "km",
-   "sourceUrl": "https://lv.wikipedia.org/wiki/Gauja",
-   "explanation": "Gauja ir garākā upe, kas visā garumā tek pa Latvijas teritoriju un tās pierobežu.",
-   "tolerance": 0.904
-  },
-  {
-   "id": "e-dog",
-   "prompt": "Cik hromosomu ir suņa šūnā?",
-   "answer": 78,
-   "unit": "hromosomas",
-   "sourceUrl": "https://en.wikipedia.org/wiki/List_of_organisms_by_chromosome_count",
-   "explanation": "Sunim ir 78 hromosomas, cilvēkam — 46.",
-   "tolerance": 0.156
   },
   {
    "id": "e-octavia",
@@ -9204,6 +9953,15 @@
    "sourceUrl": "https://en.wikipedia.org/wiki/Mariana_Trench",
    "explanation": "Dziļākā vieta — Čelendžera dziļums — ir ap 10 935 m. Tur ietilptu Everests ar rezervi.",
    "tolerance": 21.87
+  },
+  {
+   "id": "e-gta26",
+   "prompt": "Cik miljardus ASV dolāru videospēle “GTA VI” ieņēma pārdošanas pirmajā dienā?",
+   "answer": 3.79,
+   "unit": "mljrd. $",
+   "sourceUrl": "http://www.take2games.com/ir/news/grand-theft-auto-vi-shatters-entertainment-box-office-records",
+   "explanation": "3,79 miljardi dolāru vienā dienā — lielākais izklaides produkta starts vēsturē (2026. gada 19. novembris).",
+   "tolerance": 0.00758
   },
   {
    "id": "e-oldest",
@@ -9318,48 +10076,48 @@
    ]
   },
   {
-   "id": "r-towers",
-   "prompt": "Kuras būves ir augstākās? Sakārto TOP 5 — no augstākās.",
-   "metric": "Augstums",
+   "id": "r-films26",
+   "prompt": "2026. gada filmas: kura nopelnīja visvairāk? Sakārto TOP 5.",
+   "metric": "Ieņēmumi pasaules kinoteātros līdz 2026. gada 31. decembrim",
    "direction": "desc",
-   "unit": "m",
-   "sourceUrl": "https://en.wikipedia.org/wiki/List_of_tallest_structures",
-   "explanation": "Augstums kopā ar smailēm un antenām.",
+   "unit": "milj. $",
+   "sourceUrl": "https://www.boxofficemojo.com/year/world/2026/",
+   "explanation": "Box Office Mojo dati 2026. gada 31. decembrī; “Avengers: Doomsday” vēl rāda kinoteātros.",
    "items": [
     {
-     "id": "burj",
-     "label": "Burdž Halīfa (Dubaija)",
-     "value": 828
+     "id": "spiderman",
+     "label": "“Spider-Man: Brand New Day”",
+     "value": 2540
     },
     {
-     "id": "tvtower",
-     "label": "Rīgas TV tornis",
-     "value": 368.5
+     "id": "odyssey",
+     "label": "“The Odyssey”",
+     "value": 1813
     },
     {
-     "id": "eiffel",
-     "label": "Eifeļa tornis",
-     "value": 330
+     "id": "doomsday",
+     "label": "“Avengers: Doomsday”",
+     "value": 1640
     },
     {
-     "id": "pyramid",
-     "label": "Heopsa piramīda (šodien)",
-     "value": 138.5
+     "id": "toystory",
+     "label": "“Toy Story 5”",
+     "value": 1149
     },
     {
-     "id": "bigben",
-     "label": "Big Ben tornis Londonā",
-     "value": 96
+     "id": "michael",
+     "label": "“Michael” (Maikla Džeksona biogrāfija)",
+     "value": 1029
     },
     {
-     "id": "liberty",
-     "label": "Brīvības statuja ar postamentu",
-     "value": 93
+     "id": "mario",
+     "label": "“The Super Mario Galaxy Movie”",
+     "value": 1013
     },
     {
-     "id": "pisa",
-     "label": "Pizas tornis",
-     "value": 56
+     "id": "prada",
+     "label": "“The Devil Wears Prada 2”",
+     "value": 693
     }
    ]
   },
@@ -9417,48 +10175,55 @@
    ]
   },
   {
-   "id": "r-memes",
-   "prompt": "Kurš interneta trends kļuva populārs agrāk? Sakārto TOP 5 — no vecākā.",
-   "metric": "Popularitātes gads",
+   "id": "r-trends26",
+   "prompt": "2026. gada interneta trendi: kurš kļuva populārs agrāk? Sakārto TOP 5 — no agrākā.",
+   "metric": "Kad 2026. gadā kļuva populārs",
    "direction": "asc",
-   "unit": "gads",
+   "unit": "",
    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_internet_phenomena",
-   "explanation": "Gads, kad trends kļuva par parādību.",
+   "explanation": "2026. gada trendi hronoloģiskā secībā.",
    "items": [
     {
-     "id": "rickroll",
-     "label": "“Rickroll” (Never Gonna Give You Up)",
-     "value": 2007
+     "id": "nostalgia",
+     "label": "“2026 ir jaunais 2016” — atgriežas 2016. gada trendi",
+     "value": 1,
+     "display": "janvāris"
     },
     {
-     "id": "gangnam",
-     "label": "“Gangnam Style”",
-     "value": 2012
+     "id": "punch",
+     "label": "Pērtiķēns Punch ar plīša orangutanu",
+     "value": 45,
+     "display": "februāris"
     },
     {
-     "id": "icebucket",
-     "label": "Ledus spaiņa izaicinājums",
-     "value": 2014
+     "id": "fruit",
+     "label": "MI seriāls “Fruit Love Island”",
+     "value": 72,
+     "display": "marts"
     },
     {
-     "id": "mannequin",
-     "label": "“Mannequin Challenge” (sastingšana)",
-     "value": 2016
+     "id": "pope",
+     "label": "Pāvests Leons XIV rāda “6-7” žestu",
+     "value": 135,
+     "display": "maijs"
     },
     {
-     "id": "wordle",
-     "label": "Vārdu spēle “Wordle”",
-     "value": 2021
+     "id": "viking",
+     "label": "Norvēģijas futbola fanu “vikingu airēšana”",
+     "value": 152,
+     "display": "jūnijs"
     },
     {
-     "id": "skibidi",
-     "label": "“Skibidi Toilet”",
-     "value": 2023
+     "id": "jimothy",
+     "label": "Jenots Jimothy ar īso augumu",
+     "value": 190,
+     "display": "jūlijs"
     },
     {
-     "id": "brainrot",
-     "label": "Italian brainrot (Tralalero Tralala)",
-     "value": 2025
+     "id": "gtatrick",
+     "label": "“Jaunzēlandes triks”, lai “GTA VI” spēlētu agrāk",
+     "value": 322,
+     "display": "novembris"
     }
    ]
   },
@@ -9700,48 +10465,55 @@
    ]
   },
   {
-   "id": "r-cities",
-   "prompt": "Latvijas pilsētas (bez Rīgas): kurā ir visvairāk iedzīvotāju? Sakārto TOP 5.",
-   "metric": "Iedzīvotāju skaits 2026. gada sākumā",
-   "direction": "desc",
-   "unit": "iedz.",
-   "sourceUrl": "https://data.stat.gov.lv/pxweb/lv/OSP_PUB/START__POP__IR__IRS/IRS031/",
-   "explanation": "Centrālās statistikas pārvaldes dati uz 2026. gada 1. janvāri.",
+   "id": "r-shootings",
+   "prompt": "Šāvieni un atentāti, kas satricināja internetu: kas notika agrāk? Sakārto TOP 5 — no agrākā.",
+   "metric": "Datums",
+   "direction": "asc",
+   "unit": "",
+   "sourceUrl": "https://en.wikipedia.org/wiki/List_of_assassinations",
+   "explanation": "Notikumi hronoloģiskā secībā.",
    "items": [
     {
-     "id": "daugavpils",
-     "label": "Daugavpils",
-     "value": 77486
+     "id": "harambe",
+     "label": "Gorillas Harambes nošaušana",
+     "value": 20160528,
+     "display": "2016. gada 28. maijs"
     },
     {
-     "id": "liepaja",
-     "label": "Liepāja",
-     "value": 66746
+     "id": "christchurch",
+     "label": "Šaušana Kraistčērčas mošejās Jaunzēlandē",
+     "value": 20190315,
+     "display": "2019. gada 15. marts"
     },
     {
-     "id": "jelgava",
-     "label": "Jelgava",
-     "value": 54408
+     "id": "floyd",
+     "label": "Džordža Floida nāve policijas aizturēšanā",
+     "value": 20200525,
+     "display": "2020. gada 25. maijs"
     },
     {
-     "id": "jurmala",
-     "label": "Jūrmala",
-     "value": 52926
+     "id": "abe",
+     "label": "Atentāts pret Japānas ekspremjeru Sindzo Abi",
+     "value": 20220708,
+     "display": "2022. gada 8. jūlijs"
     },
     {
-     "id": "ventspils",
-     "label": "Ventspils",
-     "value": 32479
+     "id": "trump",
+     "label": "Atentāta mēģinājums pret Trampu Batlerā",
+     "value": 20240713,
+     "display": "2024. gada 13. jūlijs"
     },
     {
-     "id": "rezekne",
-     "label": "Rēzekne",
-     "value": 25978
+     "id": "mangione",
+     "label": "UnitedHealthcare vadītāja nošaušana (Luidži Mandžones lieta)",
+     "value": 20241204,
+     "display": "2024. gada 4. decembris"
     },
     {
-     "id": "valmiera",
-     "label": "Valmiera",
-     "value": 22746
+     "id": "kirk",
+     "label": "Čārlija Kērka nošaušana",
+     "value": 20250910,
+     "display": "2025. gada 10. septembris"
     }
    ]
   },
@@ -10325,17 +11097,18 @@
    "sourceUrl": "https://en.wikipedia.org/wiki/Flight_recorder"
   },
   {
-   "id": "f-organ",
-   "category": "Cilvēks",
+   "id": "f-worldcup26",
+   "category": "Sports 2026",
    "difficulty": 1,
-   "prompt": "Kurš ir lielākais cilvēka orgāns?",
+   "prompt": "Kura valsts uzvarēja 2026. gada Pasaules kausā futbolā?",
    "answers": [
-    "Āda",
-    "Ādu",
-    "Skin"
+    "Spānija",
+    "Spānijas izlase",
+    "Spāņi",
+    "Spain"
    ],
-   "explanation": "Daudzi nosauc aknas vai smadzenes, bet lielākais un smagākais orgāns ir āda.",
-   "sourceUrl": "https://en.wikipedia.org/wiki/Human_skin"
+   "explanation": "Spānija finālā pēc papildlaika uzvarēja Argentīnu ar 1:0.",
+   "sourceUrl": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup"
   },
   {
    "id": "f-mosquito",
@@ -10458,17 +11231,19 @@
    "sourceUrl": "https://en.wikipedia.org/wiki/Peanut"
   },
   {
-   "id": "f-bat",
-   "category": "Daba",
+   "id": "f-bronze26",
+   "category": "Latvija 2026",
    "difficulty": 2,
-   "prompt": "Kurš ir vienīgais zīdītājs, kas patiešām lido?",
+   "prompt": "Kurā sporta veidā Latvija 2026. gada ziemas olimpiādē izcīnīja bronzu?",
    "answers": [
-    "Sikspārnis",
-    "Sikspārņi",
-    "Bat"
+    "Šorttrekā",
+    "Šorttreks",
+    "Šortreks",
+    "Short track",
+    "Īsajā trasē"
    ],
-   "explanation": "Lidvāveres tikai planē; patiesi lidot no zīdītājiem prot vienīgi sikspārņi.",
-   "sourceUrl": "https://en.wikipedia.org/wiki/Bat"
+   "explanation": "Roberts Krūzbergs 1500 m distancē. Sudrabu izcīnīja Elīna Ieva Bota kamaniņu sportā.",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Latvia_at_the_2026_Winter_Olympics"
   },
   {
    "id": "f-flamingo",

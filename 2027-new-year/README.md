@@ -111,7 +111,7 @@ A live pack needs exactly 12 Pointless (100 entries each), 12 estimation (each w
 
 `npm.cmd run content` rebuilds the pack from the published sources (needs internet; takes several minutes, much longer the first time because of IMDb's large files). Rankings are parsed from the source data; hand-written facts live in [scripts/questions.ts](scripts/questions.ts) and are checked against their source pages. Downloads are cached in `scripts/.cache`; delete it to fetch current data, which may change rankings and values. Existing pictures are not downloaded again; delete a file in `content/media` if you change which photo it uses.
 
-Data: PMLP (data.gov.lv), the Central Statistical Bureau (data.stat.gov.lv), World Bank, IMDb datasets (personal, non-commercial use), Steam, Forbes, Semrush, NCSC / Have I Been Pwned, The Numbers, CompaniesMarketCap, American Kennel Club, skoda.lv, Wikipedia, Wikidata and AnAge. The website ranking includes a few adult sites, as published. Photo authors and licences are stored with each picture and shown at the reveal.
+Data: PMLP (data.gov.lv), the Central Statistical Bureau (data.stat.gov.lv), World Bank, IMDb datasets (personal, non-commercial use), Forbes, Semrush, FIFA, The Numbers, CompaniesMarketCap, Box Office Mojo, *Take-Two*, American Kennel Club, skoda.lv, Wikipedia, Wikidata and AnAge. The website ranking includes a few adult sites, as published. Photo authors and licences are stored with each picture and shown at the reveal.
 
 ## Code layout
 

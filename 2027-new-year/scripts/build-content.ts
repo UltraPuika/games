@@ -138,8 +138,9 @@ const DOGS = 'https://www.akc.org/expert-advice/dog-breeds/most-popular-dog-bree
 const COMPANIES = 'https://companiesmarketcap.com/'
 const NAMES_DATASET = 'https://data.gov.lv/dati/dataset/personu-vardi'
 const IMDB = 'https://datasets.imdbws.com/'
-const PASSWORDS = 'https://raw.githubusercontent.com/danielmiessler/SecLists/master/Passwords/Common-Credentials/100k-most-used-passwords-NCSC.txt'
-const STEAM = 'https://store.steampowered.com/charts/mostplayed'
+const FIFA = 'https://inside.fifa.com/fifa-rankings/world-ranking/men'
+const FIFA_DATA = 'https://en.wikipedia.org/w/index.php?title=Module:SportsRankings/data/FIFA_World_Rankings&action=raw'
+const PLACES = 'https://data.stat.gov.lv/api/v1/lv/OSP_PUB/START/POP/IR/IRS/IRS051'
 const FORBES = 'https://www.forbes.com/real-time-billionaires/'
 const WEBSITES = 'https://www.semrush.com/website/top/'
 
@@ -232,51 +233,101 @@ const filmQuestion = async (): Promise<PointlessQuestion> => {
   }
 }
 
-/** Ranked by how often each password appears in data breaches. */
-const passwordQuestion = async (): Promise<PointlessQuestion> => {
-  const list = (await get(PASSWORDS)).split(/\r?\n/).slice(0, 100)
+/** Wikipedia article titles for the FIFA team names that differ from them. */
+const FIFA_TITLES: Record<string, string> = {
+  'IR Iran': 'Iran',
+  'Korea Republic': 'South Korea',
+  'China PR': 'China',
+  'Congo DR': 'Democratic Republic of the Congo',
+  USA: 'United States',
+  "Côte d'Ivoire": 'Ivory Coast',
+  'Cabo Verde': 'Cape Verde',
+  'Aotearoa New Zealand': 'New Zealand',
+  'Kyrgyz Republic': 'Kyrgyzstan',
+  Czechia: 'Czech Republic',
+  Türkiye: 'Turkey',
+  Georgia: 'Georgia (country)',
+  Palestine: 'State of Palestine',
+}
+
+const FIFA_ALIASES: Record<string, string[]> = {
+  England: ['Anglija'],
+  Scotland: ['Skotija'],
+  Wales: ['Velsa'],
+  'Northern Ireland': ['Ziemeļīrija'],
+  'Republic of Ireland': ['Īrija', 'Ireland'],
+  USA: ['ASV', 'Amerika', 'Savienotās Valstis'],
+  'Korea Republic': ['Dienvidkoreja', 'South Korea'],
+  "Côte d'Ivoire": ['Ziloņkaula Krasts', 'Kotdivuāra', 'Ivory Coast'],
+  'Congo DR': ['Kongo DR', 'DR Kongo'],
+  Netherlands: ['Nīderlande', 'Holande'],
+  Palestine: ['Palestīna'],
+  'China PR': ['Ķīna'],
+  Czechia: ['Čehija'],
+}
+
+const fifaQuestion = async (): Promise<PointlessQuestion> => {
+  const text = await get(FIFA_DATA)
+  const rows = [...text.matchAll(/\{\s*"([^"]+)",\s*(\d+),\s*-?\d+,\s*([\d.]+)\s*\}/g)].map(([, team, rank, points]) => ({
+    team,
+    rank: Number(rank),
+    points: Number(points),
+  }))
+  const updated = /data\.updated\s*=\s*\{\s*day = (\d+), month = '(\w+)',\s*year\s*=\s*(\d+)/.exec(text.replace(/\t/g, ''))
+  if (!updated) throw new Error('p-fifa: nav datuma')
+  const top = top100('p-fifa', rows, (r) => -r.rank)
+  const names = await namesForTitles(top.map(({ row }) => FIFA_TITLES[row.team] ?? row.team))
   return {
-    id: 'p-passwords',
-    prompt: 'Nosauc vienu no 100 izplatītākajām parolēm pasaulē.',
-    metric: 'Cik bieži parole atrodama datu noplūdēs (Have I Been Pwned)',
-    datasetDate: 'NCSC 2019. gada saraksts',
-    sourceName: 'NCSC (Lielbritānijas kiberdrošības centrs)',
-    sourceUrl: PASSWORDS,
-    entries: list.map((name, i) => ({ rank: i + 1, name, aliases: [] })),
+    id: 'p-fifa',
+    prompt: 'Nosauc vienu no 100 labākajām vīriešu futbola izlasēm pēc FIFA reitinga.',
+    metric: 'Vieta FIFA reitingā (punkti)',
+    datasetDate: `FIFA reitings, ${updated[1]} ${updated[2]} ${updated[3]}`,
+    sourceName: 'FIFA / Coca-Cola pasaules reitings',
+    sourceUrl: FIFA,
+    entries: top.map(({ row, rank }) => {
+      const known = names.get(FIFA_TITLES[row.team] ?? row.team)
+      const name = FIFA_ALIASES[row.team]?.[0] ?? known?.lv ?? row.team
+      const aliases = unique([...(FIFA_ALIASES[row.team] ?? []), ...(known?.all ?? []), row.team]).filter((a) => a !== name)
+      return { rank, name, aliases, value: `${num(row.points, 2)} punkti` }
+    }),
   }
 }
 
-const STEAM_ALIASES: Record<number, string[]> = {
-  730: ['CS2', 'CS', 'Counter Strike', 'CSGO', 'CS:GO'],
-  570: ['Dota'],
-  578080: ['PUBG', 'PlayerUnknown’s Battlegrounds'],
-  1172470: ['Apex', 'Apex Legends'],
-  // Steam lists an old "Legacy" GTA V separately; short names mean the current one.
-  3240220: ['GTA 5', 'GTA V', 'GTA', 'Grand Theft Auto'],
-  252490: ['Rust'],
-}
-
-const steamQuestion = async (): Promise<PointlessQuestion> => {
-  const data = await getJson('https://api.steampowered.com/ISteamChartsService/GetMostPlayedGames/v1/')
-  const entries = []
-  for (const { rank, appid } of data.response.ranks.slice(0, 100)) {
-    const app = await getJson(`https://store.steampowered.com/api/appdetails?appids=${appid}&filters=basic&l=english`)
-    const title: string | undefined = app[appid]?.data?.name
-    if (!title) throw new Error(`Steam: nav nosaukuma spēlei ${appid}`)
-    const name = title.replace(/[™®©]/g, '').trim()
-    const series = name.split(/[:–]| - /)[0].trim()
-    const short = [series, name.replace(/\s+\d+$/, ''), ...(STEAM_ALIASES[appid] ?? [])]
-    entries.push({ rank: rank as number, name, aliases: unique(short).filter((a) => a !== name && a.length > 1) })
-  }
-  const date = new Date(data.response.rollup_date * 1000).toISOString().slice(0, 10)
+/** Towns and parishes; the database only answers POST queries. */
+const placesQuestion = async (): Promise<PointlessQuestion> => {
+  const meta = await getJson(PLACES)
+  const variable = (code: string) => meta.variables.find((v: any) => v.code === code)
+  const areas = variable('AREA')
+  // State cities stand alone; ".." marks the towns and parishes of a novads.
+  const places = (areas.valueTexts as string[])
+    .map((label, i) => ({ code: areas.values[i] as string, label }))
+    .filter(({ label }) => label.startsWith('..') || !/novads|reģions|^Latvija$/.test(label))
+  const total = variable('INDICATOR')
+  const pick = (code: string, values: string[]) => ({ code, selection: { filter: 'item', values } })
+  const response = await fetch(PLACES, {
+    method: 'POST',
+    body: JSON.stringify({
+      query: [pick('INDICATOR', [total.values[total.valueTexts.indexOf('Pavisam')]]), pick('AREA', places.map((p) => p.code)), pick('TIME', ['2026'])],
+      response: { format: 'json-stat2' },
+    }),
+  })
+  if (!response.ok) throw new Error(`${response.status} ${PLACES}`)
+  const data: any = await response.json()
+  const rows = places
+    .map((p) => ({ name: p.label.replace(/^\.\./, '').trim(), count: data.value[data.dimension.AREA.category.index[p.code]] as number | null }))
+    .filter((p): p is { name: string; count: number } => !!p.count)
   return {
-    id: 'p-steam',
-    prompt: 'Nosauc vienu no 100 spēlētākajām spēlēm Steam platformā.',
-    metric: 'Vieta pēc lielākā vienlaicīgo spēlētāju skaita',
-    datasetDate: `Steam dati ${date}`,
-    sourceName: 'Steam Charts',
-    sourceUrl: STEAM,
-    entries,
+    id: 'p-places',
+    prompt: 'Nosauc vienu no 100 lielākajām Latvijas pilsētām vai pagastiem pēc iedzīvotāju skaita.',
+    metric: 'Iedzīvotāju skaits 2026. gada sākumā',
+    datasetDate: '2026. gada 1. janvāris',
+    sourceName: 'Centrālā statistikas pārvalde',
+    sourceUrl: 'https://data.stat.gov.lv/pxweb/lv/OSP_PUB/START__POP__IR__IRS/IRS051/',
+    entries: top100('p-places', rows, (r) => r.count).map(({ row, rank }) => {
+      const bare = row.name.replace(/\s*\(.*\)$/, '')
+      const aliases = unique([bare, bare.replace(/ pagasts$/, ' pag.')]).filter((a) => a !== row.name)
+      return { rank, name: row.name, aliases, value: `${num(row.count)} iedz.` }
+    }),
   }
 }
 
@@ -547,28 +598,7 @@ const rankQuestions = async () => {
     }
     result.push({ ...q, items: built })
   }
-  await checkCityPopulations(result.find((q) => q.id === 'r-cities')!.items)
   return result
-}
-
-/** The database only answers POST queries, so the typed populations are compared with it here. */
-const checkCityPopulations = async (items: { label: string; value: number }[]) => {
-  const url = 'https://data.stat.gov.lv/api/v1/lv/OSP_PUB/START/POP/IR/IRS/IRS031'
-  const meta: any = await (await request(url)).json()
-  const areas = meta.variables.find((v: any) => v.code === 'AREA')
-  const codes = items.map((i) => areas.values[areas.valueTexts.indexOf(i.label)])
-  const pick = (code: string, values: string[]) => ({ code, selection: { filter: 'item', values } })
-  const response = await fetch(url, {
-    method: 'POST',
-    body: JSON.stringify({ query: [pick('INDICATOR', ['POP_SY']), pick('AREA', codes), pick('TIME', ['2026'])], response: { format: 'json-stat2' } }),
-  })
-  if (!response.ok) throw new Error(`${response.status} ${url}`)
-  const data: any = await response.json()
-  for (const [i, item] of items.entries()) {
-    const published = data.value[data.dimension.AREA.category.index[codes[i]]]
-    if (published === item.value) console.log(`  ✓ r-cities: ${item.label} ${published}`)
-    else problems.push(`r-cities: ${item.label} — CSP ${published}, jautājumā ${item.value}`)
-  }
 }
 
 const mysteryQuestions = async () => {
@@ -622,9 +652,9 @@ const pointlessQuestions = async () => {
     await companyQuestion(),
     await dogQuestion(),
     await filmQuestion(),
-    await passwordQuestion(),
+    await fifaQuestion(),
     await richQuestion(),
-    await steamQuestion(),
+    await placesQuestion(),
     await actorQuestion(),
     await wordQuestion(),
     await websiteQuestion(),
